@@ -431,7 +431,9 @@
             party_id: S.partyId,
             item_id: item.Id,
             item_name: item.Name,
-            item_overview: item.Overview || '',
+            item_overview: (item.Type === 'Episode' && item.ParentIndexNumber != null && item.IndexNumber != null)
+                ? 'S' + String(item.ParentIndexNumber).padStart(2, '0') + 'E' + String(item.IndexNumber).padStart(2, '0') + ' - ' + (item.Overview || '')
+                : (item.Overview || ''),
             quality: S.dom.qualitySelect ? S.dom.qualitySelect.value : undefined
         });
 

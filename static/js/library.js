@@ -383,7 +383,11 @@
 
         var title = document.createElement('div');
         title.className = 'library-item-title';
-        title.textContent = item.Name;
+        if (item.Type === 'Episode' && item.IndexNumber != null) {
+            title.textContent = item.IndexNumber + '. ' + item.Name;
+        } else {
+            title.textContent = item.Name;
+        }
 
         var meta = document.createElement('div');
         meta.className = 'library-item-meta';

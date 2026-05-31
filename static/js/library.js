@@ -384,10 +384,7 @@
         var title = document.createElement('div');
         title.className = 'library-item-title';
         if (item.Type === 'Episode' && item.IndexNumber != null) {
-            var prefix = item.ParentIndexNumber != null
-                ? 'S' + item.ParentIndexNumber + 'E' + item.IndexNumber + '. '
-                : 'E' + item.IndexNumber + '. ';
-            title.textContent = prefix + item.Name;
+            title.textContent = item.IndexNumber + '. ' + item.Name;
         } else {
             title.textContent = item.Name;
         }
